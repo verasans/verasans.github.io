@@ -38,7 +38,7 @@ a {
 }
 
 .intro p {
-  max-width: 400px;
+  max-width: 440px;
   font-size: 13px;
   padding-bottom: 16px;
   font-weight: 500;
@@ -98,13 +98,106 @@ hr {
   height: auto;
   display: block;
 }
+
 .link {
-  text-align: end;
+  display: flex;
+  justify-content: flex-end;
+  width: 100%;
+  max-width: 380px;
 }
-.link a {
-  font-size:40px;
-  line-height: 10px;
+
+.case-link {
+  position: relative;
+  display: block;
+  width: 220px;
+  height: 34px;
+  color: #000;
   text-decoration: none;
+  outline-offset: 6px;
+}
+
+/* Existing divider style */
+.case-link__rule {
+  position: absolute;
+  top: 50%;
+  left: 0;
+  width: 38%;
+  height: 1px;
+  background: #000;
+  transform: translateY(-50%);
+  transform-origin: left center;
+  transition: width 420ms cubic-bezier(.22,.61,.36,1);
+}
+
+/* Label */
+.case-link__label {
+  position: absolute;
+  top: 50%;
+  right: 0;
+  transform: translateY(-50%);
+  white-space: nowrap;
+  font-family: 'Open Sans', sans-serif;
+  font-size: 10px;
+  font-weight: 600;
+  letter-spacing: .08em;
+  text-transform: uppercase;
+  opacity: 1;
+  transition:
+    opacity 220ms ease,
+    transform 320ms cubic-bezier(.22,.61,.36,1);
+}
+
+/* Arrowhead only — the divider becomes its shaft */
+.case-link__arrow {
+  position: absolute;
+  top: 50%;
+  right: 1px;
+  width: 34px;
+  height: 12px;
+  transform: translate(-8px, -50%);
+  opacity: 0;
+  transition:
+    opacity 220ms ease,
+    transform 320ms cubic-bezier(.22,.61,.36,1);
+}
+
+.case-link__arrow::after {
+  content: "";
+  position: absolute;
+  top: 1px;
+  right: 1px;
+  width: 9px;
+  height: 9px;
+  border-top: 1px solid currentColor;
+  border-right: 1px solid currentColor;
+  transform: rotate(45deg);
+}
+
+/* Hover and keyboard interaction */
+.case-link:hover .case-link__label,
+.case-link:focus-visible .case-link__label {
+  opacity: 0;
+  transform: translate(10px, -50%);
+}
+
+.case-link:hover .case-link__rule,
+.case-link:focus-visible .case-link__rule {
+  width: calc(100% - 4px);
+}
+
+.case-link:hover .case-link__arrow,
+.case-link:focus-visible .case-link__arrow {
+  opacity: 1;
+  transform: translate(0, -50%);
+  transition-delay: 90ms;
+}
+
+/* Accessibility */
+@media (prefers-reduced-motion: reduce) {
+  .case-link *,
+  .case-link *::before {
+    transition-duration: .01ms !important;
+  }
 }
 
 /* Tablet */
@@ -379,7 +472,7 @@ hr {
   line-height: 1.6;
 }
 
-/* experienceS */
+/* Experiences */
 .experiences {
   display: grid;
   gap: 16px;
@@ -387,24 +480,71 @@ hr {
 
 .experience {
   display: flex;
-  justify-content: space-between;
   align-items: center;
-  font-size: 12px;
+  gap: 24px;
+  width: 100%;
+  min-width: 0;
   padding-bottom: 12px;
   border-bottom: 1px solid rgba(0,0,0,0.2);
+  text-decoration: none;
+  color: #000;
 }
 
-.experience h3, .experience a{
+.experience .block {
+  flex: 0 0 auto;
+}
+
+.experience-title {
   font-size: 12px;
-  text-transform: uppercase;
-  letter-spacing: 0.04em;
   font-weight: 600;
-  color: #000;
+  text-transform: uppercase;
+  text-decoration: underline;
+  text-underline-offset: 3px;
 }
 
 .experience p {
   font-size: 11px;
   line-height: 1.5;
+}
+
+/* Animated line */
+.experience-line {
+  position: relative;
+  display: block;
+  flex: 1 1 auto;
+  min-width: 36px;
+  height: 1px;
+  background: #000;
+  transform: scaleX(0.28);
+  transform-origin: left center;
+  transition: transform 450ms ease;
+}
+
+/* Arrowhead */
+.experience-line::after {
+  content: "";
+  position: absolute;
+  right: 0;
+  top: 50%;
+  width: 9px;
+  height: 9px;
+  border-top: 1px solid #000;
+  border-right: 1px solid #000;
+  transform: translate(-5px, -50%) rotate(45deg);
+  opacity: 0;
+  transition: opacity 200ms ease, transform 300ms ease;
+}
+
+/* Hover */
+.experience:hover .experience-line,
+.experience:focus-visible .experience-line {
+  transform: scaleX(1);
+}
+
+.experience:hover .experience-line::after,
+.experience:focus-visible .experience-line::after {
+  opacity: 1;
+  transform: translate(0, -50%) rotate(45deg);
 }
 
 /* FOOTER CTA */
@@ -514,5 +654,48 @@ hr {
   }
   .services {
     grid-template-columns: repeat(1, 1fr)!important;
+  }
+}
+
+
+/* =================================
+   PROJECT TRIO
+================================= */
+
+.project-showcase {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 104px;
+  position: relative;
+  align-items: start;
+}
+
+.project-card {
+  min-width: 0;
+}
+
+.project-card .case-text {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+}
+
+.project-card .case-text h2 {
+  font-size: 26px;
+  margin-bottom: 24px;
+}
+
+.project-card .case-text p {
+  max-width: 100%;
+  align-self: auto;
+  font-size: 12px;
+}
+
+/* Responsive */
+
+@media (max-width: 767px) {
+  .project-showcase {
+    grid-template-columns: 1fr;
+    gap: 40px;
   }
 }
