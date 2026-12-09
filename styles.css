@@ -492,14 +492,14 @@ hr {
 
 .experience .block {
   flex: 0 0 auto;
+  width: fit-content;
 }
 
 .experience-title {
   font-size: 12px;
   font-weight: 600;
   text-transform: uppercase;
-  text-decoration: underline;
-  text-underline-offset: 3px;
+  text-decoration: none;
 }
 
 .experience p {
@@ -511,9 +511,9 @@ hr {
 .experience-line {
   position: relative;
   display: block;
-  flex: 1 1 auto;
-  min-width: 36px;
+  width: 100%;
   height: 1px;
+  margin-top: 8px;
   background: #000;
   transform: scaleX(0.28);
   transform-origin: left center;
@@ -555,7 +555,7 @@ hr {
 
 .email-me a {
   font-family:  'DM Serif Display', serif;
-  font-size: 80px;
+  font-size: 60px;
   color: #000;
   text-decoration: none;
 }
@@ -576,7 +576,8 @@ hr {
     grid-template-columns: repeat(2, 1fr);
   }
   .team img {
-  width: 350px;
+  width: 330px;
+  border-radius: 20px;
 }
   .services-col p {
   padding-top: 30px;
